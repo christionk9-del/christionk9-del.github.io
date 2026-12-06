@@ -6,7 +6,7 @@ This branch does not make the repository public and does not turn GitHub Pages o
 
 The pages are plain HTML, CSS, and a portrait. There is no backend, no sign-in, and no form that collects information. Home is `index.html`. About is `about.html`.
 
-Copy is limited to the December 6, 2026 content brief: eight projects, dated results including zeros and losses, and the public links that brief names. Private repositories are not linked.
+Copy on the home page follows the December 6, 2026 project brief: eleven projects, dated results including zeros and losses, and the public links that brief names. Private repositories are not linked. Trading-agent profit and loss is not on the page.
 
 ## Preview locally
 
