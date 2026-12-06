@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christion Kirkley — AI agents, trading, real estate</title>
+  <meta name="description" content="Christion Kirkley builds AI agents for trading, real estate, and recruiting. Founder of KirkCapital LLC and Kirk Talent Partners. Huntsville, Alabama.">
+  <meta name="theme-color" content="#f4f1ea">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">Christion Kirkley</a>
+      <nav aria-label="Primary">
+        <a href="index.html#work" aria-current="page">Work</a>
+        <a href="about.html">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <section class="hero" aria-labelledby="name">
+        <img class="portrait" src="assets/headshot.jpg" width="200" height="200" alt="Christion Kirkley, smiling, in a dark suit, light blue shirt, and navy tie.">
+        <div>
+          <p class="kicker">Huntsville, Alabama</p>
+          <h1 id="name">Christion Kirkley</h1>
+          <p class="lede">Christion Kirkley builds and runs a team of 32 AI agents for trading, real estate, entrepreneurship, and investing.</p>
+          <p class="bio">He is the founder of KirkCapital LLC, a real estate investing business in the Huntsville, Alabama area, started March 2022, and Kirk Talent Partners, a North Alabama trades recruiting firm and a trade name of KirkCapital LLC, started January 2026.</p>
+          <p class="bio">He writes Python (pandas, NumPy, API scripts) for quantitative backtesting and statistical risk modeling. He is pursuing a bachelor’s degree in Finance, expected December 2027.</p>
+        </div>
+      </section>
+
+      <dl class="facts">
+        <div>
+          <dt>KirkCapital LLC</dt>
+          <dd>Real estate investing.<br>Started March 2022.</dd>
+        </div>
+        <div>
+          <dt>Kirk Talent Partners</dt>
+          <dd>Trades recruiting.<br>Started January 2026.</dd>
+        </div>
+        <div>
+          <dt>Finance degree</dt>
+          <dd>In progress.<br>Expected December 2027.</dd>
+        </div>
+      </dl>
+      <p class="certs">Certifications: OSHA 30-Hour (September 2022, OSHA). Leadership and Certified Supply Chain Manager (October 2025, Six Sigma Global Institute).</p>
+
+      <section class="section" id="work" aria-labelledby="work-title">
+        <h2 id="work-title">Work</h2>
+        <p>Eight systems with a dated result, checked against logs through December 6, 2026. Zeros and incomplete runs are included. Public code and the live recruiting site are linked. The other systems run privately and are not open-source repositories.</p>
+        <nav class="toc" aria-label="Projects">
+          <ol>
+            <li><a href="#bet-bot"><span class="num">01</span> Bet Bot</a></li>
+            <li><a href="#stock-bot"><span class="num">02</span> Stock Bot</a></li>
+            <li><a href="#youtube"><span class="num">03</span> YouTube</a></li>
+            <li><a href="#deal-scout"><span class="num">04</span> Deal scout</a></li>
+            <li><a href="#dealmachine"><span class="num">05</span> DealMachine</a></li>
+            <li><a href="#ktp"><span class="num">06</span> Kirk Talent Partners</a></li>
+            <li><a href="#missed-calls"><span class="num">07</span> Missed calls</a></li>
+            <li><a href="#sunny"><span class="num">08</span> Sunny</a></li>
+          </ol>
+        </nav>
+
+        <article class="project" id="bet-bot">
+          <header>
+            <p class="index">01</p>
+            <h3>Kalshi / Polymarket US arbitrage scanner</h3>
+            <p class="aka">Bet Bot</p>
+          </header>
+          <dl class="detail">
+            <dt>Problem</dt>
+            <dd>The same sports game can be listed on two prediction-market venues at prices that, after fees, sometimes add up to less than $1. Naive scrapers also invent false locks by pairing the wrong games or sports.</dd>
+            <dt>What it does</dt>
+            <dd>A public Python scanner pulls open game-winner markets from Kalshi and Polymarket US (NFL, college football, NBA, and men’s college basketball by default). It matches a game only when sport, league, start time, both team names, and settlement rules agree, and it flags an arb only when both legs plus fees and slippage cost less than $1. It defaults to paper mode and places no orders. Live mode requires explicit flags, API keys, fill-or-kill two-leg execution, a kill switch, and stake and daily-loss caps. A related public TypeScript desk, bet-bots-llc, sizes with Thorp (expected value after fees, a fraction of Kelly) and handicaps with Walters (your own number first). A separate daily power-rating scan logs NFL and NBA paper flags. Those flags are not cross-venue arbs.</dd>
+            <dt>Stack</dt>
+            <dd>Python 3.10+, requests, cryptography, duckdb, websockets, and pytest. Kalshi and Polymarket US public market data. GitHub Actions paper scans. An optional Odds API and Grok check sit on a separate high-EV path. TypeScript and Vite for bet-bots-llc.</dd>
+          </dl>
+          <h4>Results</h4>
+          <ul class="results">
+            <li>
+              <p class="when">Nov 30, 2026, 9:19 PM CT</p>
+              <p>A paper-mode run of the cloned repo: all 42 tests passed. A 4-minute scan matched 152 Kalshi and Polymarket US markets and found no real arbs.</p>
+            </li>
+            <li>
+              <p class="when">Dec 3, 2026, about 9:50 AM CT</p>
+              <p>0 verified locks. The scanner flagged 34 “opportunities.” All of them came from 3 mismatched pairs. The matcher still had a sport-mismatch bug at that time.</p>
+            </li>
+            <li>
+              <p class="when">Public README</p>
+              <p>Paper results had found very few real arbs. Matched game-winner pairs usually cost 99 to 100.5 cents before fees.</p>
+            </li>
+            <li>
+              <p class="when">Dec 6, 2026, 10:19 AM CT — separate power-rating paper book</p>
+              <p>Record 3–7. −$125.70 on $340 staked (−37.0% ROI). Average closing line value −0.30 points over 10 settled paper plays. 13 paper plays still open. No real-money arbs that morning. This book is not the cross-venue scanner.</p>
+            </li>
+          </ul>
+          <ul class="outlinks">
+            <li><a href="https://github.com/christionk9-del/bet">github.com/christionk9-del/bet</a></li>
+            <li><a href="https://github.com/christionk9-del/bet-bots-llc">github.com/christionk9-del/bet-bots-llc</a></li>
+          </ul>
+        </article>
+
+        <article class="project" id="stock-bot">
+          <header>
+            <p class="index">02</p>
+            <h3>Stock research and paper-trading engine</h3>
+            <p class="aka">Stock Bot</p>
+          </header>
+          <dl class="detail">
+            <dt>Problem</dt>
+            <dd>A stocks-only research and paper system should flag a trade only when a model’s expected return beats the market price after costs, with hard risk limits, and with no live brokerage orders until the process is proven.</dd>
+            <dt>What it does</dt>
+            <dd>It backtests earnings drift, momentum, Donchian/Turtle breakouts, and later SPY dip-buying. An 8-week paper forward test is planned for weekdays from November 30, 2026 through January 22, 2027, with a 5% max position, a 2% max daily loss, stocks only, and no real orders. After costs, strategies that did not beat a simple benchmark were dropped.</dd>
+            <dt>Stack</dt>
+            <dd>Python backtests, a daily paper run, and weekly reports. Free market data. Paper account only. Not a public repository.</dd>
+          </dl>
+          <h4>Results</h4>
+          <ul class="results">
+            <li>
+              <p class="when">Nov 29, 2026, 4:36 PM CT — breakouts</p>
+              <p>Donchian/Turtle breakouts were tested at 20-day and 55-day windows, with and without a 52-week-high filter, and with two sizing methods. No version beat SPY or the average stock after costs. On 7,505 trades of the 20-day version, it trailed by about 0.4% per trade and won 41% of the time. Buying stocks near 52-week highs on its own was about −7% a year versus SPY over 2017–2025. Breakouts were left out of the paper test.</p>
+            </li>
+            <li>
+              <p class="when">Nov 29, 2026, 4:21 PM CT — momentum and earnings</p>
+              <p>Risk-scaled momentum in the holdout beat SPY by 7.2% (versus 20.5% unscaled), with a worst drop of −9.7% instead of −37.5%. Over 2017–2025, scaled momentum slightly trailed SPY. A 40% earnings / 60% momentum mix returned 9.2% versus SPY at 8.3% in the holdout. That gap is too small to call an edge.</p>
+            </li>
+            <li>
+              <p class="when">Dec 4, 2026, 5:53 PM CT — first paper-test week</p>
+              <p>The paper book was up 0.64% while SPY fell 0.66% over the same days, 1.3% ahead after costs. Worst drop −0.45%. The 2% daily-loss stop never fired. 14 open paper positions. 0 closed trades of the 100 required before real money.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="project" id="youtube">
+          <header>
+            <p class="index">03</p>
+            <h3>Faceless finance YouTube automation</h3>
+            <p class="aka">Youtube Automation</p>
+          </header>
+          <dl class="detail">
+            <dt>Problem</dt>
+            <dd>Publishing a daily, fact-checked, faceless finance Short by hand does not scale, and weak hooks waste the posting cadence.</dd>
+            <dt>What it does</dt>
+            <dd>A daily agent writes, renders, and uploads one faceless finance YouTube Short. The facts are real and well established. Descriptions end with “Not financial advice.” It does not promise returns. The pipeline started October 31, 2026, and posting was approved without a pre-review. After slow growth on Kirk, daily posting moved to Finance Forge around November 25, 2026. Kirk and Ai Income Lab were paused that day. Kirk’s last daily AI upload was the November 24 Short. Editor In Chief reviews weekly performance and recommends hook formats. The original content mix is 40% investing and wealth-building, 25% business and billionaire stories, 20% real estate and passive income, and 15% financial history.</dd>
+            <dt>Stack</dt>
+            <dd>Local render and upload pipelines, with upload through YouTube Studio. Not a public repository. Counts below are separate dated snapshots. They are not added into a new total.</dd>
+          </dl>
+          <h4>Results</h4>
+          <ul class="results">
+            <li>
+              <p class="when">Publish logs, through Dec 5, 2026</p>
+              <p>24 Kirk-pipeline Shorts dated October 31–November 24, 2026. 23 Ai Income Lab Shorts over the same dates, all with URLs. 34 Finance Forge Shorts dated October 31–December 5, 2026, all with URLs. Daily Finance Forge posting was still running on December 5. One log example: <a href="https://www.youtube.com/shorts/_5NZvYbKLpM">“He Bet $53,000 on GameStop. It Hit Nearly $50 Million”</a>. That title is the video’s subject, not a personal trading result.</p>
+            </li>
+            <li>
+              <p class="when">Nov 26, 2026, 8:54 AM CT — Kirk (@kirkonmoney)</p>
+              <p>Public channel counts that morning: 100 public Shorts, 19,877 Shorts views, and 49 subscribers. Channel-wide views including regular videos and lives were 20,622. The top Short overall, <a href="https://www.youtube.com/shorts/8BkAUHyYo3Q">“Getting there!”</a> (878 views), is an older upload, not one of the daily AI Shorts. The 24 daily AI Shorts had 197 total views. The best of those was <a href="https://www.youtube.com/shorts/_wTb94ynzvk">“He Started Dell With $1,000 in a College Dorm Room”</a> (47 views). The daily AI series on Kirk is paused.</p>
+            </li>
+            <li>
+              <p class="when">Nov 25, 2026, 4:45 AM CT</p>
+              <p>Finance Forge: about 1,160 views across 24 Shorts, a typical Short around 20 views. In that same comparison, Ai Income Lab was about 330 total views with a typical Short around 6, and Kirk was about 200 total with a typical Short around 2. A later full-channel subscriber count for Finance Forge was not verified, so none is listed here.</p>
+            </li>
+            <li>
+              <p class="when">Nov 27 and Dec 4, 2026 — story-format tests</p>
+              <p>As of November 27, a weekly slice of 7 Shorts had 274 views. The silver Short had 123 views, the best that week. As of December 4, Editor In Chief cited “The Day Oil Went Negative and 9 Traders Made $660M” at 391 views and the Amaranth Short at 120 views.</p>
+            </li>
+          </ul>
+          <ul class="outlinks">
+            <li><a href="https://www.youtube.com/@kirkonmoney">YouTube @kirkonmoney</a></li>
+            <li><a href="https://www.youtube.com/@financeforgechannel">YouTube @financeforgechannel</a></li>
+          </ul>
+        </article>
+
+        <article class="project" id="deal-scout">
+          <header>
+            <p class="index">04</p>
+            <h3>Huntsville deal scout</h3>
+            <p class="aka">Deal Analyzer Agent</p>
+          </header>
+          <dl class="detail">
+            <dt>Problem</dt>
+            <dd>Investors in North Alabama need a repeatable way to find houses priced far below after-repair value, with sold comps attached, instead of scanning listings by hand.</dd>
+            <dt>What it does</dt>
+            <dd>An AI deal scout searches public listings, foreclosures, auctions, and stale listings within about 70 miles of Huntsville, Alabama. It keeps only houses at or under 42% of estimated after-repair value. ARV comes from nearby sold comps, with a confidence note. It produced a scout report and a one-page investor flyer that keeps listing facts separate from estimates, and lists rehab as not yet estimated when it is unknown. A read-only weekly scan is scheduled for Mondays around 8:00 AM CT. The first run is December 7, 2026, covering Scottsboro, Athens, Hartselle, Decatur, Priceville, Huntsville, Madison, Hazel Green, and nearby cities. It is analysis only: no offers, sends, or spending.</dd>
+            <dt>Stack</dt>
+            <dd>Public listing and comps research, including Redfin sold-comp links, plus a shareable report and a one-page flyer. Not a public repository.</dd>
+          </dl>
+          <h4>Results</h4>
+          <ul class="results">
+            <li>
+              <p class="when">Nov 14, 2026, 10:09 AM CT</p>
+              <p>The first Huntsville-area run found 58 houses at or under 42% of estimated ARV, each with linked comps and a confidence note. None of those houses is reported here as under contract, purchased, or wholesaled.</p>
+            </li>
+            <li>
+              <p class="when">Nov 14, 2026, 12:47 PM CT</p>
+              <p>A one-page flyer for a Hartselle listing at 37% of ARV, with three sold comps and clickable Redfin links.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="project" id="dealmachine">
+          <header>
+            <p class="index">05</p>
+            <h3>Motivated-seller list engine</h3>
+            <p class="aka">DealMachine Bot</p>
+          </header>
+          <dl class="detail">
+            <dt>Problem</dt>
+            <dd>Wholesaling and land outreach needs clean owner lists, skip tracing, and mail-ready campaigns, without mailing a list that is still a draft.</dd>
+            <dt>What it does</dt>
+            <dd>A wholesaling assistant for KirkCapital uses DealMachine to build motivated-seller and vacant-land owner lists in North Alabama, skip-trace when asked, and assemble direct-mail campaigns. The first touch is an ugly-postcard draft, with multi-send drafts behind it. Christion has to approve any mail, call, or text. Skip-traced numbers are treated as no-consent until he says otherwise.</dd>
+            <dt>Stack</dt>
+            <dd>DealMachine, Basic plan. He switched from PropWire to DealMachine on November 15, 2026. Not a public repository.</dd>
+          </dl>
+          <h4>Results</h4>
+          <ul class="results">
+            <li>
+              <p class="when">Nov 18, 2026, 3:48 PM CT</p>
+              <p>A 2,731-owner list was loaded as the audience for a KirkCapital postcard campaign. The campaign was built in DealMachine as 3 sends, with owner name and property address as merge fields. It remained an unpaid draft. Nothing was mailed. A $1,000 test budget would have covered about 444 of those owners at 3 cards each.</p>
+            </li>
+            <li>
+              <p class="when">Nov 22, 2026, 12:00 PM CT</p>
+              <p>Skip tracing is available on the plan. Numbers were pulled and scrubbed for calling lists. No owners had been contacted.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="project" id="ktp">
+          <header>
+            <p class="index">06</p>
+            <h3>Kirk Talent Partners</h3>
+            <p class="aka">Recruiting Agent</p>
+          </header>
+          <dl class="detail">
+            <dt>Problem</dt>
+            <dd>North Alabama shops and plants struggle to hire skilled trades — mechanics, HVAC, electrical, plumbing, welding, maintenance, and manufacturing — and a new recruiting firm needs a public employer site plus a sourcing workflow.</dd>
+            <dt>What it does</dt>
+            <dd>The recruiting agent designed and shipped a public employer-facing website, plus pitch copy, fee-agreement language, job ads, outreach scripts, and a candidate tracker. The live site states a 10–15% placement fee, updated from an earlier 18–20% on December 3, 2026, pay only if you hire, and a 90-day replacement guarantee. Contact goes through the site form. Google Business Profile paste-in copy and Google Ads drafts were prepared. Those ads are drafts. They are not a claim that ads are running.</dd>
+            <dt>Stack</dt>
+            <dd>Static HTML and CSS on GitHub Pages, custom domain kirktalentpartners.com, FormSubmit, sitemap, and robots.txt. HTTP 200 and the on-page fee copy were confirmed after the December 3, 2026, 3:35 PM CT push.</dd>
+          </dl>
+          <h4>Results</h4>
+          <ul class="results">
+            <li>
+              <p class="when">Dec 3, 2026</p>
+              <p>The live site’s SEO title, description, business markup, robots.txt, and sitemap.xml were verified. No completed placement, signed client agreement, or recruiting revenue is on record here.</p>
+            </li>
+            <li>
+              <p class="when">Nov 25, 2026, 4:34 AM CT</p>
+              <p>A candidate tracker listed 58 leads. None had been contacted yet.</p>
+            </li>
+          </ul>
+          <ul class="outlinks">
+            <li><a href="https://kirktalentpartners.com/">kirktalentpartners.com</a></li>
+            <li><a href="https://christionk9-del.github.io/kirk-talent-partners/">GitHub Pages mirror</a></li>
+            <li><a href="https://github.com/christionk9-del/kirk-talent-partners">github.com/christionk9-del/kirk-talent-partners</a></li>
+          </ul>
+        </article>
+
+        <article class="project" id="missed-calls">
+          <header>
+            <p class="index">07</p>
+            <h3>Missed-call AI receptionist and lead digest</h3>
+            <p class="aka">Missed Calls / Outreach</p>
+          </header>
+          <dl class="detail">
+            <dt>Problem</dt>
+            <dd>A missed business call is a lost lead unless someone answers immediately, texts back, and books a follow-up.</dd>
+            <dt>What it does</dt>
+            <dd>A demo AI voice receptionist answers as a KirkCapital AI and says up front that it is an AI. It collects the caller’s name, number, email, what they need, and two times that work for a 30-minute showing. A weekday digest around 8:00 AM CT, with Mondays covering the weekend, reviews those calls, lists real leads, and drafts a follow-up text and email. Nothing is sent or booked without Christion’s approval.</dd>
+            <dt>Stack</dt>
+            <dd>Agent Phone for hosted AI voice and SMS, AgentMail, and Composio. Not a public repository.</dd>
+          </dl>
+          <h4>Results</h4>
+          <ul class="results">
+            <li>
+              <p class="when">Nov 14, 2026, 7:24 AM CT</p>
+              <p>The voice demo was built, and a number was configured to answer as the KirkCapital AI receptionist.</p>
+            </li>
+            <li>
+              <p class="when">Dec 5, 2026, 11:37 AM CT</p>
+              <p>The digest’s past four runs found no calls. No booked appointment or paying customer is on record from this demo.</p>
+            </li>
+          </ul>
+        </article>
+
+        <article class="project" id="sunny">
+          <header>
+            <p class="index">08</p>
+            <h3>Multi-agent operations and QC</h3>
+            <p class="aka">Sunny</p>
+          </header>
+          <dl class="detail">
+            <dt>Problem</dt>
+            <dd>Thirty-plus agents can look like they are running while producing no checked result, so failed sign-ins, silent routines, and stale drafts stay hidden.</dd>
+            <dt>What it does</dt>
+            <dd>Sunny is the operator agent. Since December 3, 2026, it has run a daily 11:00 AM CT ops report with a QC section: which agents he chatted with are working and meeting goals, issues and bottlenecks with fixes, and a written lesson on delegation and automation. Since December 5, 2026, teammate bots have been asked to send a one-line status after every routine so the report can confirm a result, not only that a job started. Public drafts go through approval rules. Public posts also go through Editor In Chief.</dd>
+            <dt>Stack</dt>
+            <dd>Cross-agent status notes and a running lessons file. Not a public repository. The ops reports themselves are not published here.</dd>
+          </dl>
+          <h4>Results</h4>
+          <ul class="results">
+            <li>
+              <p class="when">Dec 3, 4, 5, and 6, 2026</p>
+              <p>Ops and QC ran on each of those days, with dated lessons on visibility gaps, approval collisions, junk-mail protect lists, and status notes that report outcomes.</p>
+            </li>
+            <li>
+              <p class="when">Dec 6, 2026</p>
+              <p>9 bots were sending status notes. That is partial coverage, not all 32 agents.</p>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="section" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact</h2>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/christionkirkley/">LinkedIn</a></li>
+          <li><a href="https://github.com/christionk9-del">GitHub</a></li>
+          <li><a href="https://www.youtube.com/@kirkonmoney">YouTube @kirkonmoney</a></li>
+          <li><a href="https://www.youtube.com/@financeforgechannel">YouTube @financeforgechannel</a></li>
+          <li><a href="https://kirktalentpartners.com/">Kirk Talent Partners</a></li>
+        </ul>
+        <p class="note">Kirk’s daily AI Shorts are paused. Finance Forge is the active daily Shorts channel. Kirk Talent Partners is the public recruiting site.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Christion Kirkley · Huntsville, Alabama. Figures are dated snapshots through December 6, 2026, not live totals.</p>
+      <p><a href="about.html">About</a></p>
+    </div>
+  </footer>
+</body>
+</html>
