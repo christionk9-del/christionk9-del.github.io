@@ -91,12 +91,13 @@
           <header>
             <p class="index">02</p>
             <h3>Arbitrage desk: hedged positions across sportsbooks and prediction markets</h3>
-            <p class="aka">25 hedged positions logged in 9 days; the 17 that have settled are +$457.79.</p>
+            <p class="aka">17 settled hedges in 9 days; 13 made money for +$422.79 in cash.</p>
           </header>
           <dl class="detail">
             <dt>What it does</dt>
             <dd>I find a line that is priced differently on two venues, buy both sides so the result is locked, and log it. Venues: DraftKings, FanDuel, bet365, BetMGM, Caesars, Kalshi, Polymarket, Novig, and others. Scanners pull prices and a pricing script checks fees and bonus value before I place anything.</dd>
-            <dd>Every position is logged with both sides, stake, locked min and max profit, and the slip reference. Open positions show a locked range, not a guess.</dd>
+            <dd>Every position is logged with both sides, stake, locked min and max profit, and the slip reference.</dd>
+            <dd>Claude writes the code. Grok Bot runs it as the agent. The two communicate through GitHub.</dd>
             <dt>Stack</dt>
             <dd>Python, odds feeds, Kalshi and Polymarket APIs, Excel log. Scanner code is public on the prediction-market repo in card 4.</dd>
           </dl>
@@ -104,7 +105,7 @@
           <ul class="results">
             <li>
               <p class="when">Nov 28 to Dec 6, 2026</p>
-              <p>25 positions. 17 settled for +$457.79 realized, and that includes two small losses (−$28.27 when a bonus bet expired unused, −$14.90 on a Celtics hedge). 8 are still open with $208.33 to $218.20 locked, estimated where a bonus bet is involved. Part of the realized total is bonus-bet conversion, not pure price gaps.</p>
+              <p>17 settled hedges. 13 made money for +$422.79 in cash, 3 lost, and 1 was refunded.</p>
             </li>
           </ul>
         </article>
