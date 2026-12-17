@@ -5,7 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About — Christion Kirkley</title>
   <meta name="description" content="About Christion Kirkley: 32 AI agents, KirkCapital LLC, Kirk Talent Partners, and a Finance degree expected December 2027. Huntsville, Alabama.">
-  <meta name="theme-color" content="#f4f1ea">
+  <meta name="theme-color" content="#071525">
+  <meta property="og:title" content="About — Christion Kirkley">
+  <meta property="og:description" content="About Christion Kirkley: 32 AI agents, KirkCapital LLC, Kirk Talent Partners, and a Finance degree expected December 2027. Huntsville, Alabama.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://christionk9-del.github.io/about.html">
+  <meta property="og:image" content="https://christionk9-del.github.io/assets/cover-banner.jpg">
+  <meta property="og:image:alt" content="Navy cover with gold candlesticks and teal market lines.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About — Christion Kirkley">
+  <meta name="twitter:description" content="About Christion Kirkley: 32 AI agents, KirkCapital LLC, Kirk Talent Partners, and a Finance degree expected December 2027. Huntsville, Alabama.">
+  <meta name="twitter:image" content="https://christionk9-del.github.io/assets/cover-banner.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -16,17 +26,32 @@
       <a class="brand" href="index.html">Christion Kirkley</a>
       <nav aria-label="Primary">
         <a href="index.html#work">Work</a>
+        <a href="arbdesk/">Arb desk</a>
         <a href="about.html" aria-current="page">About</a>
         <a href="index.html#contact">Contact</a>
       </nav>
     </div>
   </header>
 
+  <div class="cover">
+    <picture>
+      <source type="image/webp" srcset="assets/cover-banner-800.webp 800w, assets/cover-banner.webp 1280w" sizes="100vw">
+      <img src="assets/cover-banner.jpg" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+    </picture>
+  </div>
+
   <main id="main">
-    <div class="wrap about-copy">
-      <p class="kicker">About</p>
-      <h1>Christion Kirkley</h1>
-      <p class="lede">Builder of AI agents for trading, real estate, entrepreneurship, and investing. Huntsville, Alabama.</p>
+    <div class="wrap">
+      <section class="hero" aria-labelledby="about-name">
+        <picture class="portrait-frame">
+          <source srcset="assets/headshot.webp" type="image/webp">
+          <img class="portrait" src="assets/headshot.jpg" width="800" height="800" alt="Christion Kirkley, smiling, in a dark suit, light blue shirt, and navy tie.">
+        </picture>
+        <p class="kicker">About</p>
+        <h1 id="about-name">Christion Kirkley</h1>
+        <p class="lede">Builder of AI agents for trading, real estate, entrepreneurship, and investing. Huntsville, Alabama.</p>
+      </section>
+      <div class="about-copy">
       <p>A count of agent profiles on December 6, 2026 found 32 named agents. He runs that set as operating systems with paper defaults and approval gates: no live brokerage orders until a paper process is proven, no mail or call without his approval, and no public post that skips the review rule he set for that channel.</p>
       <p>KirkCapital LLC is his real estate investing business in the Huntsville area, started March 2022. Kirk Talent Partners is a North Alabama trades recruiting firm and a trade name of KirkCapital LLC, started January 2026. The employer site is <a href="https://kirktalentpartners.com/">kirktalentpartners.com</a>.</p>
       <p>He writes Python — pandas, NumPy, and API scripts — for quantitative backtesting and statistical risk modeling. He is pursuing a bachelor’s degree in Finance, with expected graduation in December 2027.</p>
@@ -54,6 +79,7 @@
         <li><a href="https://kirktalentpartners.com/">Kirk Talent Partners</a></li>
       </ul>
       <p class="note">The verified YouTube handle is @kirkonmoney. Finance Forge is the channel still posting a daily Short. This portfolio’s public URL is not live yet.</p>
+      </div>
     </div>
   </main>
 
