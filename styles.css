@@ -100,6 +100,21 @@ a:hover {
   margin-inline: auto;
 }
 
+.art-banner {
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  background: #1a1814;
+}
+
+.art-banner img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center;
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -204,6 +219,98 @@ h2 {
   gap: 1.75rem 2rem;
   align-items: start;
   padding: 2.25rem 0 1.5rem;
+}
+
+.booking {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.15rem;
+  margin: 1.15rem 0 0;
+}
+
+.book-now {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 1.15rem;
+  background: var(--navy);
+  color: #fbf9f4;
+  font-weight: 600;
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+
+.book-now:visited,
+.book-now:hover {
+  color: #fbf9f4;
+}
+
+.book-now:hover {
+  background: var(--ink);
+}
+
+.booking-contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  margin: 0;
+}
+
+.booking-contact a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.drop {
+  margin: 1.15rem 0 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.drop summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.85rem 0;
+  cursor: pointer;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  list-style: none;
+}
+
+.drop summary::-webkit-details-marker {
+  display: none;
+}
+
+.drop summary::before {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-right: 0.7rem;
+  border-right: 2px solid var(--navy);
+  border-bottom: 2px solid var(--navy);
+  transform: rotate(-45deg);
+  flex: 0 0 auto;
+}
+
+.drop[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.drop p {
+  margin: 0 0 1.1rem;
+  max-width: var(--measure);
+}
+
+.drop code {
+  font-size: 0.92em;
 }
 
 .portrait {
@@ -440,6 +547,10 @@ h2 {
 }
 
 @media (max-width: 720px) {
+  .art-banner {
+    height: 160px;
+  }
+
   .hero,
   .facts,
   .toc ol,
@@ -477,6 +588,10 @@ h2 {
 }
 
 @media print {
+  .art-banner {
+    height: 180px;
+  }
+
   .site-header {
     position: static;
   }
