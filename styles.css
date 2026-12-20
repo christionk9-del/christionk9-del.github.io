@@ -151,7 +151,9 @@ a:hover {
 
 .site-header nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.15rem;
+  max-width: 100%;
 }
 
 .site-header nav a {
@@ -162,6 +164,7 @@ a:hover {
   color: var(--ink);
   text-decoration: none;
   font-size: 0.95rem;
+  white-space: nowrap;
 }
 
 .site-header nav a[aria-current="page"],
@@ -634,6 +637,7 @@ h2 {
 
   .site-header nav {
     margin-left: -0.7rem;
+    width: calc(100% + 0.7rem);
   }
 }
 
