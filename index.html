@@ -11,6 +11,9 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
+  <div class="art-banner">
+    <img src="assets/art-banner-cropped.jpg" width="1496" height="1846" alt="Classical landscape painting of a hillside castle, a sunlit tree, and a river valley.">
+  </div>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html">Christion Kirkley</a>
@@ -23,10 +26,20 @@
     </div>
   </header>
 
+  <div class="wrap booking-bar">
+    <div class="booking">
+      <a class="book-now" href="https://calendar.app.google/JujcDUnSC99ogZJUA" target="_blank" rel="noopener noreferrer">Book Now</a>
+      <p class="booking-contact">
+        <a href="tel:+19316381053">+1 931-638-1053</a>
+        <a href="mailto:christion.kirkley@kirkcapital.biz">christion.kirkley@kirkcapital.biz</a>
+      </p>
+    </div>
+  </div>
+
   <main id="main">
     <div class="wrap">
       <section class="hero" aria-labelledby="name">
-        <img class="portrait" src="assets/headshot.jpg" width="200" height="200" alt="Christion Kirkley, smiling, in a dark suit, light blue shirt, and navy tie.">
+        <img class="portrait" src="assets/headshot.jpg" width="400" height="400" alt="Christion Kirkley in a navy suit jacket with a lapel pin and a white open-collar shirt.">
         <div>
           <p class="kicker">Huntsville, Alabama</p>
           <h1 id="name">Christion Kirkley</h1>
@@ -63,6 +76,9 @@
             <li><a href="#land"><span class="num">09</span> Land verification</a></li>
             <li><a href="#ktp"><span class="num">10</span> Kirk Talent Partners</a></li>
             <li><a href="#deal-scout"><span class="num">11</span> Deal scout</a></li>
+            <li><a href="#claude-showcase"><span class="num">12</span> Built with Claude</a></li>
+            <li><a href="#offer-bot"><span class="num">13</span> Offer Bot</a></li>
+            <li><a href="#contractor-procurement"><span class="num">14</span> Contractor Procurement Agent</a></li>
           </ol>
         </nav>
 
@@ -295,8 +311,54 @@
         </article>
       </section>
 
+      <section class="section" id="ai-systems" aria-labelledby="ai-systems-title">
+        <h2 id="ai-systems-title">AI, Automation &amp; Trading Systems</h2>
+        <p class="showcase-direct">
+          <a href="https://claude.ai/artifact/XtHdwnRDbVTR1cb7hKVWPA" target="_blank" rel="noopener noreferrer">Built with Claude — Trading Bots, Research Routines &amp; Business Tools</a>
+        </p>
+        <details class="drop" id="claude-showcase">
+          <summary>Built with Claude — Trading Bots, Research Routines &amp; Business Tools</summary>
+          <p><strong>Scope (since late Oct 2026):</strong> 10 interactive pages &amp; dashboards, 19 scheduled automations, and 16 Claude Code projects spanning Trading, Investing, Research, Real Estate, and Business.</p>
+          <p><strong>Featured Builds:</strong> Robinhood Bot Kit, Dip Short Simulator, SPX/NDX 0DTE Lab, Leveraged ETF Breakouts (small live orders + paper testing), Prop Fleet Tracker, Alpha Desk, weekly macro research briefs, real estate deal/comp and tax-deed scans, and a copier pricing benchmark tool.</p>
+          <p class="drop-action">
+            <a class="book-now" href="https://claude.ai/artifact/XtHdwnRDbVTR1cb7hKVWPA" target="_blank" rel="noopener noreferrer">Open Interactive Claude Showcase</a>
+          </p>
+          <p class="note">Paper and simulated results are tests, not live performance. Not financial advice.</p>
+        </details>
+      </section>
+
+      <section class="section" id="real-estate-agents" aria-labelledby="re-agents-title">
+        <h2 id="re-agents-title">Real Estate / AI Agents</h2>
+        <details class="drop" id="offer-bot">
+          <summary>Offer Bot</summary>
+          <p><strong>Role:</strong> Automated real estate deal-sourcing and offer-preparation agent built on DealMachine data for North Alabama markets (Huntsville &amp; Decatur, AL).</p>
+          <p><strong>Capabilities:</strong> Filters and scores low-ARV and stale-pending leads by distress signals, equity, and lead warmth (174 scored warm-lead low-ARV opportunities across Huntsville and Decatur), and drafts clean, attorney-style Residential Real Estate Purchase and Sale Agreements (PDF &amp; DOCX) with configurable financing, inspection, and closing terms ready for review.</p>
+        </details>
+      </section>
+
+      <section class="section" id="business-software" aria-labelledby="bms-title">
+        <h2 id="bms-title">Business Management Software</h2>
+        <details class="drop">
+          <summary>Custom Calendly-Style Scheduling &amp; Booking App</summary>
+          <p>Custom-built Next.js + SQLite appointment scheduling web app with 15/30/60-minute call types, automatic visitor timezone conversion, double-booking protection (buffers, notice windows, blocked dates), <code>.ics</code> &amp; Google Calendar invites, guest reschedule/cancel links, and a passcode-protected <code>/admin</code> dashboard.</p>
+        </details>
+        <details class="drop" id="contractor-procurement">
+          <summary>Contractor Procurement Agent</summary>
+          <p><strong>Problem solved:</strong> Trade owners, contractors, and property managers lose time stopping mid-job to price-check multiple supplier sites whenever a tech texts a parts list.</p>
+          <p><strong>How it works:</strong> An iPhone Shortcuts Message automation forwards incoming texts via webhook directly to the agent (no separate business phone app required; also works with Android, OpenPhone, Twilio, or RingCentral). It silently filters out personal messages and emoji reactions, parses real plumbing or trade materials requests (parts, sizes, quantities), and checks live pricing, availability, and pickup/delivery speed across Home Depot, Lowe's, Ferguson Plumbing Supply, and SupplyHouse.com for the owner's local area (configured for Huntsville, AL).</p>
+          <p><strong>Approval workflow:</strong> Replies with one concise paragraph comparing cheapest vs. quickest with direct product links, plus an interactive <strong>Accept or Wait (12pm, 2pm, 5pm)</strong> prompt. On Accept, it provides checkout links and a draft contractor reply; on Wait, it schedules a one-off re-check at that time. Never buys anything or texts anyone without owner confirmation.</p>
+        </details>
+      </section>
+
       <section class="section" id="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">Contact</h2>
+        <div class="booking">
+          <a class="book-now" href="https://calendar.app.google/JujcDUnSC99ogZJUA" target="_blank" rel="noopener noreferrer">Book Now</a>
+          <p class="booking-contact">
+            <a href="tel:+19316381053">+1 931-638-1053</a>
+            <a href="mailto:christion.kirkley@kirkcapital.biz">christion.kirkley@kirkcapital.biz</a>
+          </p>
+        </div>
         <ul class="links">
           <li><a href="https://www.linkedin.com/in/christionkirkley/">LinkedIn</a></li>
           <li><a href="https://github.com/christionk9-del">GitHub</a></li>
