@@ -238,8 +238,31 @@ h2 {
   margin-top: 0;
 }
 
-#business-software {
+#business-software,
+#ai-systems,
+#claude-showcase,
+#real-estate-agents,
+#offer-bot {
   scroll-margin-top: calc(var(--header) + 0.75rem);
+}
+
+.showcase-direct {
+  margin: 0.85rem 0 0;
+}
+
+.showcase-direct a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+
+.drop-action {
+  margin: 0.35rem 0 0.85rem;
+}
+
+.drop .note {
+  margin-bottom: 1.1rem;
 }
 
 .book-now {
@@ -330,6 +353,7 @@ h2 {
   width: 200px;
   height: 200px;
   object-fit: cover;
+  object-position: center top;
   background: var(--paper);
   border: 1px solid var(--line);
 }
@@ -568,7 +592,11 @@ h2 {
     height: 160px;
   }
 
-  #business-software {
+  #business-software,
+  #ai-systems,
+  #claude-showcase,
+  #real-estate-agents,
+  #offer-bot {
     scroll-margin-top: 7.25rem;
   }
 

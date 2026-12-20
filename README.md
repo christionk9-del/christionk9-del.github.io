@@ -32,4 +32,4 @@ Merging this branch does not publish the site. There is no GitHub Actions workfl
 
 ## Portrait and fonts
 
-`assets/headshot.jpg` is the professional headshot (dark suit, blue tie, light blue shirt). Newsreader and Public Sans are self-hosted under the SIL Open Font License. See `assets/fonts/OFL.txt`.
+`assets/headshot.jpg` is the professional headshot (navy suit jacket, lapel pin, white open-collar shirt). Newsreader and Public Sans are self-hosted under the SIL Open Font License. See `assets/fonts/OFL.txt`.
