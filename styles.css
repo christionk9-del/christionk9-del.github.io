@@ -246,7 +246,13 @@ h2 {
 #claude-showcase,
 #real-estate-agents,
 #offer-bot,
-#contractor-procurement {
+#contractor-procurement,
+#roundup-work,
+#lead-scraper,
+#rocket-booked,
+#hearthlight,
+#new-horizons,
+#linkedin-outreach {
   scroll-margin-top: calc(var(--header) + 0.75rem);
 }
 
@@ -677,7 +683,13 @@ h2 {
   #claude-showcase,
   #real-estate-agents,
   #offer-bot,
-  #contractor-procurement {
+  #contractor-procurement,
+  #roundup-work,
+  #lead-scraper,
+  #rocket-booked,
+  #hearthlight,
+  #new-horizons,
+  #linkedin-outreach {
     scroll-margin-top: 7.25rem;
   }
 
